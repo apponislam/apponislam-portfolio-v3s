@@ -2,8 +2,8 @@ import { z } from "zod";
 
 const createServiceZodSchema = z.object({
     body: z.object({
-        title: z.string({ required_error: "Title is required" }),
-        description: z.string({ required_error: "Description is required" }),
+        title: z.string({ message: "Title is required" }),
+        description: z.string({ message: "Description is required" }),
         icon: z.string().optional(),
         features: z.array(z.string()).optional(),
         isDeleted: z.boolean().optional(),
@@ -12,8 +12,8 @@ const createServiceZodSchema = z.object({
 
 const updateServiceZodSchema = z.object({
     body: z.object({
-        title: z.string({ required_error: "Title is required" }),
-        description: z.string({ required_error: "Description is required" }),
+        title: z.string({ message: "Title is required" }),
+        description: z.string({ message: "Description is required" }),
         icon: z.string().optional(),
         features: z.array(z.string()).optional(),
         isDeleted: z.boolean().optional(),

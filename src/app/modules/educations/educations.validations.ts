@@ -2,8 +2,8 @@ import { z } from "zod";
 
 const createEducationZodSchema = z.object({
     body: z.object({
-        degree: z.string({ required_error: "Degree is required" }),
-        institution: z.string({ required_error: "Institution is required" }),
+        degree: z.string({ message: "Degree is required" }),
+        institution: z.string({ message: "Institution is required" }),
         startDate: z.string().or(z.date()),
         endDate: z.string().or(z.date()).optional(),
         isCurrent: z.boolean().optional(),
@@ -14,8 +14,8 @@ const createEducationZodSchema = z.object({
 
 const updateEducationZodSchema = z.object({
     body: z.object({
-        degree: z.string({ required_error: "Degree is required" }),
-        institution: z.string({ required_error: "Institution is required" }),
+        degree: z.string({ message: "Degree is required" }),
+        institution: z.string({ message: "Institution is required" }),
         startDate: z.string().or(z.date()),
         endDate: z.string().or(z.date()).optional(),
         isCurrent: z.boolean().optional(),

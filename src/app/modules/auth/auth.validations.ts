@@ -2,23 +2,23 @@ import { z } from "zod";
 
 export const registerSchema = z.object({
     body: z.object({
-        fullName: z.string({ required_error: "Full name is required" }),
-        email: z.string({ required_error: "Email is required" }).email(),
-        password: z.string({ required_error: "Password is required" }).min(6),
+        fullName: z.string({ message: "Full name is required" }),
+        email: z.string({ message: "Email is required" }).email(),
+        password: z.string({ message: "Password is required" }).min(6),
     }),
 });
 
 export const loginSchema = z.object({
     body: z.object({
-        email: z.string({ required_error: "Email is required" }).email(),
-        password: z.string({ required_error: "Password is required" }),
+        email: z.string({ message: "Email is required" }).email(),
+        password: z.string({ message: "Password is required" }),
     }),
 });
 
 export const changePasswordSchema = z.object({
     body: z.object({
-        currentPassword: z.string({ required_error: "Current password is required" }),
-        newPassword: z.string({ required_error: "New password is required" }).min(6),
+        currentPassword: z.string({ message: "Current password is required" }),
+        newPassword: z.string({ message: "New password is required" }).min(6),
     }),
 });
 
@@ -30,20 +30,20 @@ export const updateProfileSchema = z.object({
 
 export const updateEmailSchema = z.object({
     body: z.object({
-        newEmail: z.string({ required_error: "New email is required" }).email(),
-        password: z.string({ required_error: "Password is required" }),
+        newEmail: z.string({ message: "New email is required" }).email(),
+        password: z.string({ message: "Password is required" }),
     }),
 });
 
 export const resendEmailUpdateSchema = z.object({
     body: z.object({
-        password: z.string({ required_error: "Password is required" }),
+        password: z.string({ message: "Password is required" }),
     }),
 });
 
 export const resendVerificationSchema = z.object({
     body: z.object({
-        email: z.string({ required_error: "Email is required" }).email(),
+        email: z.string({ message: "Email is required" }).email(),
     }),
 });
 

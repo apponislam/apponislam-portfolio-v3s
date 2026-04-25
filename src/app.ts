@@ -1,13 +1,10 @@
 import express, { Application, Request, Response } from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
-// import router from "./app/routes";
 import path from "path";
 import notFound from "./errors/notFound";
 import globalErrorHandler from "./errors/globalErrorhandler";
 import router from "./app/routes";
-// import notFound from "./errors/notFound";
-// import globalErrorHandler from "./errors/globalErrorhandler";
 
 const app: Application = express();
 
