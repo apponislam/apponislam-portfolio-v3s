@@ -17,4 +17,9 @@ const educationSchema = new Schema<IEducation>(
     }
 );
 
+// Indexes for fast queries
+educationSchema.index({ isDeleted: 1, startDate: -1 }); // Sorting correct chronological timeline mapping
+educationSchema.index({ institution: 1 }); // Specific school mapping
+educationSchema.index({ degree: "text", institution: "text" }); // Quick resume textual search capabilities
+
 export const EducationModel = mongoose.model<IEducation>("Education", educationSchema);

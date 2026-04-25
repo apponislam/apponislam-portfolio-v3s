@@ -15,4 +15,8 @@ const serviceSchema = new Schema<IService>(
     }
 );
 
+// Indexes for fast queries
+serviceSchema.index({ isDeleted: 1, createdAt: 1 }); // Fetching live services ordered identically mostly
+serviceSchema.index({ title: "text", description: "text" }); // Text searches
+
 export const ServiceModel = mongoose.model<IService>("Service", serviceSchema);

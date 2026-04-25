@@ -19,4 +19,10 @@ const experienceSchema = new Schema<IExperience>(
     }
 );
 
+// Indexes for fast queries
+experienceSchema.index({ isDeleted: 1, startDate: -1 }); // Sorting correct chronological job history order
+experienceSchema.index({ company: 1 }); // Exact company filtering
+experienceSchema.index({ isCurrent: 1 }); // Pulling current job specifically
+experienceSchema.index({ title: "text", company: "text" }); // Quick resume textual search capabilities
+
 export const ExperienceModel = mongoose.model<IExperience>("Experience", experienceSchema);

@@ -15,4 +15,10 @@ const skillSchema = new Schema<ISkill>(
     }
 );
 
+// Indexes for fast queries
+skillSchema.index({ isDeleted: 1, category: 1, proficiency: -1 }); // Fetch standard categories heavily ordered by ability
+skillSchema.index({ category: 1 }); // Filtering specific skill category
+skillSchema.index({ proficiency: -1 }); // Ordering by scale
+skillSchema.index({ name: "text" }); // Quick searching
+
 export const SkillModel = mongoose.model<ISkill>("Skill", skillSchema);

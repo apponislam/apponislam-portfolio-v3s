@@ -23,4 +23,9 @@ const userSchema = new Schema<IUser>(
     { timestamps: true }
 );
 
+// Indexes for fast queries
+userSchema.index({ email: 1 }); // Ensuring optimized email authentication lookup
+userSchema.index({ role: 1, isActive: 1 }); // Backend admin sorting and fetching active staff
+userSchema.index({ createdAt: -1 }); // Sorting recent registrations
+
 export const UserModel = model<IUser>("User", userSchema);
