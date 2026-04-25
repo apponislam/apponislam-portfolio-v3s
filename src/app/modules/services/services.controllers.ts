@@ -27,7 +27,7 @@ const getAllServices = catchAsync(async (req: Request, res: Response) => {
 });
 
 const getServiceById = catchAsync(async (req: Request, res: Response) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const result = await serviceServices.getServiceById(id);
 
     sendResponse(res, {
@@ -39,7 +39,7 @@ const getServiceById = catchAsync(async (req: Request, res: Response) => {
 });
 
 const updateService = catchAsync(async (req: Request, res: Response) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const result = await serviceServices.updateService(id, req.body);
 
     sendResponse(res, {
@@ -51,7 +51,7 @@ const updateService = catchAsync(async (req: Request, res: Response) => {
 });
 
 const softDeleteService = catchAsync(async (req: Request, res: Response) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const result = await serviceServices.softDeleteService(id);
 
     sendResponse(res, {

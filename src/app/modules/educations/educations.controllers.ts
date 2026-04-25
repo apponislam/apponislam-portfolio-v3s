@@ -27,7 +27,7 @@ const getAllEducations = catchAsync(async (req: Request, res: Response) => {
 });
 
 const getEducationById = catchAsync(async (req: Request, res: Response) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const result = await educationServices.getEducationById(id);
 
     sendResponse(res, {
@@ -39,7 +39,7 @@ const getEducationById = catchAsync(async (req: Request, res: Response) => {
 });
 
 const updateEducation = catchAsync(async (req: Request, res: Response) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const result = await educationServices.updateEducation(id, req.body);
 
     sendResponse(res, {
@@ -51,7 +51,7 @@ const updateEducation = catchAsync(async (req: Request, res: Response) => {
 });
 
 const softDeleteEducation = catchAsync(async (req: Request, res: Response) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const result = await educationServices.softDeleteEducation(id);
 
     sendResponse(res, {

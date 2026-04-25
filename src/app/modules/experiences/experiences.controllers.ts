@@ -27,7 +27,7 @@ const getAllExperiences = catchAsync(async (req: Request, res: Response) => {
 });
 
 const getExperienceById = catchAsync(async (req: Request, res: Response) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const result = await experienceServices.getExperienceById(id);
 
     sendResponse(res, {
@@ -39,7 +39,7 @@ const getExperienceById = catchAsync(async (req: Request, res: Response) => {
 });
 
 const updateExperience = catchAsync(async (req: Request, res: Response) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const result = await experienceServices.updateExperience(id, req.body);
 
     sendResponse(res, {
@@ -51,7 +51,7 @@ const updateExperience = catchAsync(async (req: Request, res: Response) => {
 });
 
 const softDeleteExperience = catchAsync(async (req: Request, res: Response) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const result = await experienceServices.softDeleteExperience(id);
 
     sendResponse(res, {

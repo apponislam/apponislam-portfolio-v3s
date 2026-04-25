@@ -33,7 +33,7 @@ const getAllContacts = catchAsync(async (req, res) => {
 
 // Get single contact
 const getContactById = catchAsync(async (req, res) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const contact = await contactServices.getContactById(id as string);
 
     if (!contact) {
@@ -50,7 +50,7 @@ const getContactById = catchAsync(async (req, res) => {
 
 // Update contact status
 const updateStatus = catchAsync(async (req, res) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const { status } = req.body;
 
     const contact = await contactServices.updateStatus(id as string, status);
@@ -69,7 +69,7 @@ const updateStatus = catchAsync(async (req, res) => {
 
 // Reply to contact
 const replyToContact = catchAsync(async (req, res) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const { replyMessage } = req.body;
 
     // Assuming user info is attached to req by auth middleware
@@ -94,7 +94,7 @@ const replyToContact = catchAsync(async (req, res) => {
 
 // Soft delete contact
 const softDeleteContact = catchAsync(async (req, res) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const { removeReason } = req.body;
 
     const userId = new Types.ObjectId(req.user?._id);
@@ -115,7 +115,7 @@ const softDeleteContact = catchAsync(async (req, res) => {
 
 // Restore contact
 const restoreContact = catchAsync(async (req, res) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
 
     const contact = await contactServices.restoreContact(id as string);
 
@@ -133,7 +133,7 @@ const restoreContact = catchAsync(async (req, res) => {
 
 // Permanently delete contact
 const permanentDelete = catchAsync(async (req, res) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
 
     const contact = await contactServices.permanentDelete(id as string);
 

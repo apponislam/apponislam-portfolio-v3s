@@ -27,7 +27,7 @@ const getAllSkills = catchAsync(async (req: Request, res: Response) => {
 });
 
 const getSkillById = catchAsync(async (req: Request, res: Response) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const result = await skillServices.getSkillById(id);
 
     sendResponse(res, {
@@ -39,7 +39,7 @@ const getSkillById = catchAsync(async (req: Request, res: Response) => {
 });
 
 const updateSkill = catchAsync(async (req: Request, res: Response) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const result = await skillServices.updateSkill(id, req.body);
 
     sendResponse(res, {
@@ -51,7 +51,7 @@ const updateSkill = catchAsync(async (req: Request, res: Response) => {
 });
 
 const softDeleteSkill = catchAsync(async (req: Request, res: Response) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const result = await skillServices.softDeleteSkill(id);
 
     sendResponse(res, {

@@ -27,7 +27,7 @@ const getAllBlogs = catchAsync(async (req: Request, res: Response) => {
 });
 
 const getBlogById = catchAsync(async (req: Request, res: Response) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const result = await blogServices.getBlogById(id);
 
     sendResponse(res, {
@@ -39,7 +39,7 @@ const getBlogById = catchAsync(async (req: Request, res: Response) => {
 });
 
 const updateBlog = catchAsync(async (req: Request, res: Response) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const result = await blogServices.updateBlog(id, req.body);
 
     sendResponse(res, {
@@ -51,7 +51,7 @@ const updateBlog = catchAsync(async (req: Request, res: Response) => {
 });
 
 const softDeleteBlog = catchAsync(async (req: Request, res: Response) => {
-    const { id } = req.params;
+    const { id } = req.params as { id: string };
     const result = await blogServices.softDeleteBlog(id);
 
     sendResponse(res, {
